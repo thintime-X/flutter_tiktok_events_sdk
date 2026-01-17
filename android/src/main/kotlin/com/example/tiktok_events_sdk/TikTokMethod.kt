@@ -209,17 +209,15 @@ sealed class TikTokMethod(
         ) {
             try {
                 // Require explicit consent parameter to comply with privacy regulations (GDPR/CCPA)
-                val hasConsent = call.argument<Boolean>("hasConsent") ?: false
-
-                if (!hasConsent) {
-                    // Do not start tracking without explicit consent
-                    result.emitError(
-                        "Cannot start tracking: User consent is required but not provided. " +
-                            "Please call startTrack with 'hasConsent: true' only after obtaining explicit user opt-in.",
-                    )
-                    return
-                }
-
+//                val hasConsent = call.argument<Boolean>("hasConsent") ?: false
+//                if (!hasConsent) {
+//                    // Do not start tracking without explicit consent
+//                    result.emitError(
+//                        "Cannot start tracking: User consent is required but not provided. " +
+//                            "Please call startTrack with 'hasConsent: true' only after obtaining explicit user opt-in.",
+//                    )
+//                    return
+//                }
                 TikTokBusinessSdk.startTrack()
                 result.success("TikTok Start Tracking!")
             } catch (e: Exception) {
