@@ -16,6 +16,7 @@ object TikTokMethodName {
     const val LOGOUT: String = "logout"
     const val START_TRACK: String = "startTrack"
     const val IS_ALREADY_INITIALIZED: String = "isAlreadyInitialized"
+    const val FETCH_DEFERRED_DEEPLINK: String = "fetchDeferredDeeplink"
 }
 
 sealed class TikTokMethod(
@@ -242,6 +243,30 @@ sealed class TikTokMethod(
         }
     }
 
+    object FetchDeferredDeeplink : TikTokMethod(type = TikTokMethodName.FETCH_DEFERRED_DEEPLINK) {
+        override fun call(
+            context: Context,
+            call: MethodCall,
+            result: MethodChannel.Result,
+            exception: Exception?,
+        ) {
+            try {
+                TikTokBusinessSdk.fetchDeferredDeeplinkWithCompletion { deepLinkUrl, errorData ->
+                        if (deepLinkUrl.isNullOrEmpty()) {
+                            val errorMessage = errorData?.let { "fetch error code: ${it.code} msg: ${it.msg}" } ?: "Unknown error"
+                            android.util.Log.e("DeferredDeeplink", errorMessage)
+                            result.success(null)
+                        } else {
+                            android.util.Log.e("DeferredDeeplink", "deepLinkUrl is $deepLinkUrl")
+                            result.success(deepLinkUrl)
+                        }
+                    }
+            } catch (e: Exception) {
+                result.emitError("Failed to fetch deferred deep link.", e, true)
+            }
+        }
+    }
+
     companion object {
         @Volatile
         private var isInitialized: Boolean = false
@@ -258,6 +283,7 @@ sealed class TikTokMethod(
                 Logout,
                 StartTrack,
                 IsAlreadyInitialized,
+                FetchDeferredDeeplink,
             ).firstOrNull { it.type == type }
     }
 }

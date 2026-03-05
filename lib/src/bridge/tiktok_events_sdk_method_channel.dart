@@ -20,6 +20,7 @@ class _TikTokMethod {
   final sendEvent = 'sendEvent';
   final logout = 'logout';
   final isAlreadyInitialized = 'isAlreadyInitialized';
+  final fetchDeferredDeeplink = 'fetchDeferredDeeplink';
 }
 
 /// An implementation of [TiktokEventsSdkPlatform] that uses method channels.
@@ -139,6 +140,21 @@ class MethodChannelTiktokEventsSdk extends TiktokEventsSdkPlatform {
       // If we can't determine initialization state, assume not initialized
       log('Failed to check TikTok SDK initialization state: $e');
       return false;
+    }
+  }
+
+  @override
+  Future<String?> fetchDeferredDeeplink() async {
+    try {
+      final result = await methodChannel
+          .invokeMethod<String?>(methodName.fetchDeferredDeeplink);
+      log('Deferred deep link fetched: $result');
+      return result;
+    } catch (e, _) {
+      throw TikTokException(
+        'Failed to fetch deferred deep link from TikTok SDK',
+        error: e,
+      );
     }
   }
 }

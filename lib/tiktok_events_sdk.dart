@@ -129,4 +129,15 @@ class TikTokEventsSdk {
   static Future<bool> isAlreadyInitialized() async {
     return TiktokEventsSdkPlatform.instance.isAlreadyInitialized();
   }
+
+  /// Fetches the deferred deep link.
+  ///
+  /// This method should be called after SDK initialization.
+  /// It is recommended to only call this method on the first app launch
+  /// to avoid unexpected navigation on subsequent launches.
+  ///
+  /// Returns the deferred deep link URL if available, otherwise `null`.
+  static Future<String?> fetchDeferredDeeplink() async {
+    return TiktokEventsSdkPlatform.instance.fetchDeferredDeeplink();
+  }
 }

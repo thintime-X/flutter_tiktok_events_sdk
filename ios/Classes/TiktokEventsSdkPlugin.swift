@@ -22,6 +22,8 @@ public class TiktokEventsSdkPlugin: NSObject, FlutterPlugin {
           StartTrackHandler.handle(call: call, result: result)
     case TikTokMethodName.isAlreadyInitialized:
           IsAlreadyInitializedHandler.handle(call: call, result: result)
+    case TikTokMethodName.fetchDeferredDeeplink:
+          FetchDeferredDeeplinkHandler.handle(call: call, result: result)
     default:
             result(FlutterMethodNotImplemented)
     }
@@ -36,4 +38,5 @@ struct TikTokMethodName {
     static let sendEvent = "sendEvent"
     static let startTrack = "startTrack"
     static let isAlreadyInitialized = "isAlreadyInitialized"
+    static let fetchDeferredDeeplink = "fetchDeferredDeeplink"
 }
